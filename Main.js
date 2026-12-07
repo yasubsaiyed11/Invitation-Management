@@ -23,20 +23,28 @@ function ensureIds(familiesArray) {
 }
 
 // Function to load families data from Local Storage
+
 function loadFamilies() {
     const savedFamilies = localStorage.getItem(STORAGE_KEY);
+
     if (savedFamilies) {
         try {
             const loadedData = JSON.parse(savedFamilies);
-            // Ensure loaded data has IDs
-            return ensureIds(loadedData);
+
+            // If Local Storage contains an empty list,
+            // load the default families from the JavaScript code.
+            if (Array.isArray(loadedData) && loadedData.length > 0) {
+                return ensureIds(loadedData);
+            }
         } catch (e) {
             console.error("Error parsing saved families data:", e);
-            return null;
         }
     }
+
+    // Load default families when no saved data exists.
     return null;
 }
+
 
 // Function to save the current families array to Local Storage
 function saveFamilies() {
