@@ -1,190 +1,21 @@
 
-/* ==========================================
-   INVITATION MANAGEMENT WEBSITE
-   Responsive CSS - Desktop, Tablet & Mobile
-========================================== */
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    width: 100%;
-    min-height: 100%;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f1f5f9;
-    color: #263445;
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-/* ==========================================
-   MAIN CONTAINERS
-========================================== */
-
-.container,
-.add-family-section,
-.summary-section {
-    width: calc(100% - 40px);
-    max-width: 1200px;
-    margin: 25px auto;
-    padding: 24px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
-}
-
-/* ==========================================
-   HEADINGS
-========================================== */
-
-h1 {
-    text-align: center;
-    color: #17365d;
-    font-size: 30px;
-    margin: 5px 0 25px;
-}
-
-h2 {
-    color: #17365d;
-    text-align: center;
-    margin-top: 5px;
-}
-
-/* ==========================================
-   FILTER SECTION
-========================================== */
-
-.filter-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 15px;
-    margin-bottom: 20px;
-}
-
-.filter-section label {
-    font-weight: bold;
-    align-self: end;
-}
-
-.filter-section input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 15px;
-    background: #ffffff;
-}
-
-/* ==========================================
-   INPUT FIELDS
-========================================== */
-
-input {
-    font-family: inherit;
-}
-
-input:focus {
-    outline: none;
-    border-color: #2878bd;
-    box-shadow: 0 0 0 3px rgba(40, 120, 189, 0.12);
-}
-
-/* ==========================================
-   BUTTONS
-========================================== */
-
-button {
-    border: none;
-    border-radius: 7px;
-    padding: 10px 15px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.add-family-btn {
-    background: #168653;
-    color: #ffffff;
-}
-
-.add-family-btn:hover {
-    background: #116b42;
-}
-
-.clear-all-btn {
-    background: #dc3545;
-    color: #ffffff;
-}
-
-.clear-all-btn:hover {
-    background: #b92332;
-}
-
-/* Individual Clear Button */
-
-.clear-family-btn {
-    display: block;
-    width: 100%;
-    margin: 3px 0;
-    padding: 7px 8px;
-    background: #d97706;
-    color: #ffffff;
-    font-size: 12px;
-}
-
-.clear-family-btn:hover {
-    background: #b45309;
-}
-
-/* Delete Button */
-
-.delete-family-btn {
-    display: block;
-    width: 100%;
-    margin: 3px 0;
-    padding: 7px 8px;
-    background: #dc3545;
-    color: #ffffff;
-    font-size: 12px;
-}
-
-.delete-family-btn:hover {
-    background: #b92332;
-}
-
-/* Backup and Export */
-
-#export-csv-btn,
-#clear-all-btn {
-    min-height: 42px;
-}
-
-.container > button,
-.container > input[type="file"] {
-    margin: 5px 5px 10px 0;
-}
-
-/* ==========================================
-   FAMILY TABLE
-========================================== */
+/* Family List Box */
 
 #family-table {
     display: block;
     width: 100%;
     max-width: 100%;
-    overflow-x: auto;
+    max-height: 650px;
+    overflow: auto;
     margin-top: 20px;
-    border-collapse: collapse;
+    border: 1px solid #d5dee8;
+    border-radius: 10px;
+    border-collapse: separate;
+    border-spacing: 0;
     background: #ffffff;
 }
+
+/* Table headings and rows */
 
 #family-table thead,
 #family-table tbody {
@@ -194,13 +25,14 @@ button {
 #family-table th,
 #family-table td {
     padding: 12px;
-    border: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
     text-align: left;
 }
 
 #family-table th {
     background: #17365d;
-    color: #ffffff;
+    color: white;
     position: sticky;
     top: 0;
     z-index: 2;
@@ -214,227 +46,26 @@ button {
     background: #e4f0fb;
 }
 
-/* Number fields inside table */
-
 #family-table td input[type="number"] {
     width: 75px;
-    max-width: 100%;
     padding: 8px 5px;
     text-align: center;
     border: 1px solid #cbd5e1;
     border-radius: 5px;
-    font-size: 14px;
 }
 
-/* ==========================================
-   ADD NEW FAMILY SECTION
-========================================== */
+/* Mobile family list box */
 
-.add-family-section {
-    background: #ffffff;
-    border-top: 4px solid #168653;
-}
-
-.add-family-section h2 {
-    color: #168653;
-    margin-bottom: 22px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-bottom: 15px;
-}
-
-.form-group label {
-    font-weight: bold;
-    color: #334155;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 15px;
-}
-
-.add-family-section .add-family-btn {
-    width: 100%;
-    margin-top: 8px;
-    padding: 13px;
-    font-size: 16px;
-}
-
-/* ==========================================
-   TOTAL COUNT SECTION
-========================================== */
-
-.count-box {
-    background: #eaf5ff;
-    border: 1px solid #c8e1f7;
-    border-radius: 10px;
-    padding: 18px;
-    margin-top: 22px;
-    text-align: center;
-    line-height: 2;
-    color: #17365d;
-    font-size: 18px;
-    font-weight: bold;
-}
-
-/* ==========================================
-   SUMMARY SECTION
-========================================== */
-
-.summary-section h2 {
-    margin-bottom: 18px;
-}
-
-#summary-content {
-    background: #f8fafc;
-    padding: 15px;
-    border-radius: 9px;
-}
-
-#summary-content div {
-    font-size: 15px;
-    margin-bottom: 9px;
-    padding: 12px;
-    border-radius: 6px;
-    overflow-wrap: anywhere;
-}
-
-#summary-content div:nth-child(odd) {
-    background: #eaf3fc;
-}
-
-#summary-content div:nth-child(even) {
-    background: #e9f6ed;
-}
-
-#summary-content strong {
-    color: #17365d;
-}
-
-/* ==========================================
-   FOOTER
-========================================== */
-
-footer {
-    margin-top: auto;
-    padding: 18px 12px;
-    text-align: center;
-    background: #17365d;
-    color: #ffffff;
-    font-size: 14px;
-}
-
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
-
-@media (max-width: 768px) {
-
-    .container,
-    .add-family-section,
-    .summary-section {
-        width: calc(100% - 24px);
-        margin: 12px auto;
-        padding: 16px;
-    }
-
-    h1 {
-        font-size: 25px;
-    }
-
-    .filter-section {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-
-    .filter-section label {
-        margin-top: 5px;
-    }
-
-    .count-box {
-        font-size: 16px;
-    }
-}
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 480px) {
-
-    .container,
-    .add-family-section,
-    .summary-section {
-        width: calc(100% - 16px);
-        margin: 8px auto;
-        padding: 12px;
-        border-radius: 9px;
-    }
-
-    h1 {
-        font-size: 22px;
-        line-height: 1.3;
-    }
-
-    h2 {
-        font-size: 20px;
-    }
-
-    .filter-section input,
-    .form-group input {
-        font-size: 16px;
-        padding: 11px;
-    }
-
-    .filter-section button {
-        width: 100%;
-        grid-column: 1;
-    }
-
+@media (max-width: 600px) {
     #family-table {
-        font-size: 13px;
+        max-height: 550px;
+        overflow: auto;
+        border-radius: 8px;
     }
 
     #family-table th,
     #family-table td {
         padding: 9px;
-    }
-
-    #family-table td input[type="number"] {
-        width: 65px;
-        font-size: 16px;
-    }
-
-    .clear-family-btn,
-    .delete-family-btn {
-        font-size: 11px;
-        padding: 7px 5px;
-    }
-
-    .count-box {
-        font-size: 15px;
-        padding: 12px 7px;
-        line-height: 2;
-    }
-
-    #summary-content {
-        padding: 8px;
-    }
-
-    #summary-content div {
-        font-size: 14px;
-        padding: 10px;
-    }
-
-    footer {
-        font-size: 12px;
-        line-height: 1.6;
+        font-size: 13px;
     }
 }
